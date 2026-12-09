@@ -148,7 +148,7 @@
         <div class="space-y-6">
             <div class="card-figma motion-card anime-stagger p-6">
                 <div class="flex justify-between items-center mb-3">
-                    <h2 class="font-bold text-gray-800">🔔 Pengingat Otomatis</h2>
+                    <h2 class="font-bold text-gray-800"> Pengingat Otomatis</h2>
                     <span class="text-xs px-2.5 py-0.5 rounded-full bg-maroon text-white font-bold">{{ $unreadCount }} Baru</span>
                 </div>
                 <div class="space-y-2.5 max-h-52 overflow-y-auto pr-1">
@@ -172,7 +172,7 @@
             </div>
 
             <div class="card-figma motion-card anime-stagger p-6">
-                <h2 class="font-bold text-gray-800 mb-3">📊 Statistik Mood Jurnal</h2>
+                <h2 class="font-bold text-gray-800 mb-3">Statistik Mood Jurnal</h2>
                 <canvas id="userMoodChart" height="150"></canvas>
             </div>
         </div>

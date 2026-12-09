@@ -9,7 +9,6 @@ use App\Models\Notifikasi;
 use App\Models\Quote;
 use App\Models\Tugas;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 
 class UserDashboardController extends Controller
 {

@@ -35,7 +35,7 @@ class AuthController extends Controller
 
         return back()->withErrors([
             'email' => 'Email atau password tidak sesuai.',
-        ])->onlyInput('email');
+        ])->onlyInput('email'); 
     }
 
     public function showRegister()

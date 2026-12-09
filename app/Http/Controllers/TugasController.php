@@ -15,9 +15,9 @@ class TugasController extends Controller
     public function index(Request $request)
     {
         $userId = Auth::id();
-        $filter = $request->query('status', 'semua');
+        $filter = $request->query('status', 'semua');  //memfilter status
 
-        $query = Tugas::with(['kategori', 'subTugas'])
+        $query = Tugas::with(['kategori', 'subTugas']) // daftar tugas
             ->where('user_id', $userId)
             ->orderBy('deadline', 'asc');
 
@@ -30,7 +30,7 @@ class TugasController extends Controller
         $tugasList = $query->get();
         $totalTugas = Tugas::where('user_id', $userId)->count();
         $tugasSelesai = Tugas::where('user_id', $userId)->where('status', 'selesai')->count();
-        $tugasAktif = $totalTugas - $tugasSelesai;
+        $tugasAktif = $totalTugas - $tugasSelesai; //selisih antara tugas selesai dan total tugas
         $kategoris = Kategori::where('user_id', $userId)->get();
 
         return view('user.tugas.index', compact(

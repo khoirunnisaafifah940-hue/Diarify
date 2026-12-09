@@ -29,47 +29,6 @@ class AdminController extends Controller
         ));
     }
 
-    // CRUD MASTER QUOTES (TANPA RELASI)
-    public function quotesIndex()
-    {
-        $quotes = Quote::latest()->get();
-        return view('admin.quotes.index', compact('quotes'));
-    }
-
-    public function quotesStore(Request $request)
-    {
-        $validated = $request->validate([
-            'kalimat' => ['required', 'string'],
-            'penulis' => ['required', 'string', 'max:100'],
-            'status' => ['required', 'in:aktif,nonaktif'],
-        ]);
-
-        Quote::create($validated);
-
-        return back()->with('success', 'Master Quote berhasil ditambahkan!');
-    }
-
-    public function quotesUpdate(Request $request, $id)
-    {
-        $quote = Quote::findOrFail($id);
-
-        $validated = $request->validate([
-            'kalimat' => ['required', 'string'],
-            'penulis' => ['required', 'string', 'max:100'],
-            'status' => ['required', 'in:aktif,nonaktif'],
-        ]);
-
-        $quote->update($validated);
-
-        return back()->with('success', 'Master Quote berhasil diperbarui!');
-    }
-
-    public function quotesDestroy($id)
-    {
-        Quote::findOrFail($id)->delete();
-        return back()->with('success', 'Master Quote berhasil dihapus!');
-    }
-
     // CRUD MASTER MOODS
     public function moodsIndex()
     {

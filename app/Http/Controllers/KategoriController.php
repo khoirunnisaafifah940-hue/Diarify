@@ -10,7 +10,7 @@ class KategoriController extends Controller
 {
     public function index()
     {
-        $kategoris = Kategori::withCount(['tugas', 'acara'])
+        $kategoris = Kategori::withCount(['tugas', 'acara']) //menghitung jumlah data relasi
             ->where('user_id', Auth::id())
             ->get();
 

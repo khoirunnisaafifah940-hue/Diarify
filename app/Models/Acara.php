@@ -21,11 +21,11 @@ class Acara extends Model
 
     public function kategori()
     {
-        return $this->belongsTo(Kategori::class);
+        return $this->belongsTo(Kategori::class); //buat nunjukin ini tuh punya siapa
     }
 
     public function notifikasi()
     {
-        return $this->hasMany(Notifikasi::class, 'acara_id');
+        return $this->hasMany(Notifikasi::class, 'acara_id'); //dalam 1 haolaman acara memiliki banyak notifikasi
     }
 }
