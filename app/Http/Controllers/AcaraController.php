@@ -11,7 +11,7 @@ class AcaraController extends Controller
 {
     public function index()
     {
-        $userId = Auth::id();
+        $userId = Auth::id(); //mastiin pengguna ini login
         $acaras = Acara::with('kategori')
             ->where('user_id', $userId)
             ->orderBy('waktu_mulai', 'asc')

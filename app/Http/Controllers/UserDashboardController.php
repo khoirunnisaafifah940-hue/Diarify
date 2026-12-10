@@ -3,10 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Acara;
+use App\Models\AsesmenWellbeing;
 use App\Models\Jurnal;
 use App\Models\Mood;
 use App\Models\Notifikasi;
-use App\Models\Quote;
 use App\Models\Tugas;
 use Illuminate\Support\Facades\Auth;
 
@@ -16,12 +16,23 @@ class UserDashboardController extends Controller
     {
         $userId = Auth::id();
 
-        $tugasMendatang = Tugas::with(['kategori', 'subTugas'])
+        $tugasMendatang = Tugas::with(['kategori', 'subTugas', 'tugasSekolah.guru'])
             ->where('user_id', $userId)
             ->where('status', 'belum')
+            ->orderByRaw("CASE WHEN sumber_tugas = 'guru' THEN 0 ELSE 1 END ASC")
             ->orderBy('deadline', 'asc')
-            ->take(4)
+            ->take(5)
             ->get();
+
+        $tugasGuruAktif = Tugas::where('user_id', $userId)
+            ->where('sumber_tugas', 'guru')
+            ->where('status', 'belum')
+            ->count();
+
+        $tugasPribadiAktif = Tugas::where('user_id', $userId)
+            ->where('sumber_tugas', 'pribadi')
+            ->where('status', 'belum')
+            ->count();
 
         $acaraHariIni = Acara::with('kategori')
             ->where('user_id', $userId)
@@ -47,16 +58,22 @@ class UserDashboardController extends Controller
             $q->where('user_id', $userId);
         }])->get();
 
-        $quote = Quote::where('status', 'aktif')->inRandomOrder()->first();
+        $latestAsesmen = AsesmenWellbeing::with('mood')
+            ->where('user_id', $userId)
+            ->orderByDesc('tanggal')
+            ->orderByDesc('id')
+            ->first();
 
         return view('user.dashboard', compact(
             'tugasMendatang',
+            'tugasGuruAktif',
+            'tugasPribadiAktif',
             'acaraHariIni',
             'jurnalTerbaru',
             'notifikasi',
             'unreadCount',
             'moodStats',
-            'quote'
+            'latestAsesmen'
         ));
     }
 

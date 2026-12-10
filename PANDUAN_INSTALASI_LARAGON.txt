@@ -1,40 +1,35 @@
 =========================================================
-PANDUAN INSTALASI PROYEK LARAVEL MVC: DIARIFY (SAS RPL XI)
+PANDUAN INSTALASI PROYEK LARAVEL MVC: DIARIFY (REVISI CBT)
 =========================================================
 
-1. Buat proyek Laravel baru di folder Laragon kamu:
-   Buka terminal Laragon (C:\laragon\www), jalankan:
-   composer create-project laravel/laravel diarify
-
-2. Pasang package DomPDF (untuk fitur Export PDF):
-   cd diarify
-   composer require barryvdh/laravel-dompdf
-
-3. Ekstrak seluruh isi ZIP ini ke dalam folder:
+1. Ekstrak isi ZIP ke folder Laragon:
    C:\laragon\www\diarify
-   (Pilih "Replace / Timpa semua file" jika diminta).
 
-4. Hapus file migration bawaan Laravel di folder database/migrations/
-   yang bernama:
-   - 0001_01_01_000000_create_users_table.php
-   (Agar tidak bentrok dengan 2026_01_01_000001_create_users_table.php).
+2. Buka terminal di C:\laragon\www\diarify, pastikan dependency terpasang:
+   composer install
 
-5. Buka file .env, sesuaikan pengaturan database MySQL Laragon:
+3. Salin .env.example menjadi .env (jika belum ada):
+   copy .env.example .env
+   php artisan key:generate
+
+4. Sesuaikan pengaturan database MySQL Laragon di file .env:
    DB_CONNECTION=mysql
    DB_HOST=127.0.0.1
-   DB_PORT=3306
+   DB_PORT=3306   (atau 3308 sesuai port MySQL Laragon kamu)
    DB_DATABASE=diarify
    DB_USERNAME=root
    DB_PASSWORD=
 
-6. Buat database kosong bernama "diarify" di HeidiSQL / phpMyAdmin Laragon.
+5. Buat database kosong bernama "diarify" di HeidiSQL / phpMyAdmin.
 
-7. Jalankan migrasi, trigger database, dan seeder data dummy:
+6. Jalankan migrasi, trigger database, dan seeder data:
    php artisan migrate:fresh --seed
 
-8. Jalankan server atau buka langsung di browser:
+7. Jalankan server atau buka langsung di browser:
    http://diarify.test  (atau jalankan: php artisan serve)
 
 AKUN DEMO LOGIN:
-- Role User  : afifah@diarify.test  | Password: password123
-- Role Admin : admin@diarify.test   | Password: password123
+- Role Admin (Guru) : admin@diarify.test  | Password: password123
+- Role Siswa 1      : afifah@diarify.test | Password: password123
+- Role Siswa 2      : raka@diarify.test   | Password: password123
+=========================================================

@@ -7,7 +7,15 @@ use Illuminate\Database\Eloquent\Model;
 class Jurnal extends Model
 {
     protected $table = 'jurnal';
-    protected $fillable = ['user_id', 'mood_id', 'judul', 'isi', 'tanggal'];
+    protected $fillable = [
+        'user_id',
+        'mood_id',
+        'asesmen_id',
+        'judul',
+        'isi',
+        'deteksi_emosi_ai',
+        'tanggal',
+    ];
 
     protected $casts = [
         'tanggal' => 'date',
@@ -21,5 +29,10 @@ class Jurnal extends Model
     public function mood()
     {
         return $this->belongsTo(Mood::class);
+    }
+
+    public function asesmen()
+    {
+        return $this->belongsTo(AsesmenWellbeing::class, 'asesmen_id');
     }
 }

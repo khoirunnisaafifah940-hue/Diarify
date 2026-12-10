@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Diarify - Jurnal, Tugas & Acara')</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -128,6 +129,9 @@
                     <a href="{{ route('user.tugas.index') }}" class="nav-spring flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition {{ request()->routeIs('user.tugas.*') ? 'bg-white text-maroon font-bold shadow-md' : 'text-red-100 hover:bg-white/10' }}">
                         <span>✅</span> Tugas Saya
                     </a>
+                    <a href="{{ route('user.wellbeing.index') }}" class="nav-spring flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition {{ request()->routeIs('user.wellbeing.*') ? 'bg-white text-maroon font-bold shadow-md' : 'text-red-100 hover:bg-white/10' }}">
+                        <span>🧠</span> Emotional Well-Being
+                    </a>
                     <a href="{{ route('user.jurnal.index') }}" class="nav-spring flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition {{ request()->routeIs('user.jurnal.*') ? 'bg-white text-maroon font-bold shadow-md' : 'text-red-100 hover:bg-white/10' }}">
                         <span>📔</span> Jurnal Saya
                     </a>
@@ -139,10 +143,16 @@
                     </a>
                 @else
                     <a href="{{ route('admin.dashboard') }}" class="nav-spring flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition {{ request()->routeIs('admin.dashboard') ? 'bg-white text-maroon font-bold shadow-md' : 'text-red-100 hover:bg-white/10' }}">
-                        <span>📊</span> Dashboard Admin
+                        <span>📊</span> Dashboard Guru
+                    </a>
+                    <a href="{{ route('admin.tugas.index') }}" class="nav-spring flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition {{ request()->routeIs('admin.tugas.*') ? 'bg-white text-maroon font-bold shadow-md' : 'text-red-100 hover:bg-white/10' }}">
+                        <span>📚</span> Tugas Sekolah
+                    </a>
+                    <a href="{{ route('admin.wellbeing.index') }}" class="nav-spring flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition {{ request()->routeIs('admin.wellbeing.*') ? 'bg-white text-maroon font-bold shadow-md' : 'text-red-100 hover:bg-white/10' }}">
+                        <span>🧠</span> Well-Being Siswa
                     </a>
                     <a href="{{ route('admin.moods.index') }}" class="nav-spring flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition {{ request()->routeIs('admin.moods.*') ? 'bg-white text-maroon font-bold shadow-md' : 'text-red-100 hover:bg-white/10' }}">
-                        <span>😊</span> Moods
+                        <span>🎭</span> Master Emosi
                     </a>
                 @endif
             </nav>
@@ -155,7 +165,9 @@
                 </div>
                 <div class="overflow-hidden">
                     <p class="text-sm font-semibold truncate">{{ Auth::user()->name }}</p>
-                    <p class="text-[10px] text-red-200 uppercase tracking-wider">{{ Auth::user()->role }}</p>
+                    <p class="text-[10px] text-red-200 uppercase tracking-wider">
+                        {{ Auth::user()->role === 'admin' ? 'Guru / Admin' : 'Siswa' }}
+                    </p>
                 </div>
             </div>
             <form action="{{ route('logout') }}" method="POST">

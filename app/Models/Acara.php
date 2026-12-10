@@ -14,18 +14,18 @@ class Acara extends Model
         'waktu_selesai' => 'datetime',
     ];
 
-    public function user()
+    public function user() //Menunjukkan setiap acara dimiliki oleh satu User
     {
         return $this->belongsTo(User::class);
     }
 
     public function kategori()
     {
-        return $this->belongsTo(Kategori::class); //buat nunjukin ini tuh punya siapa
+        return $this->belongsTo(Kategori::class);
     }
 
     public function notifikasi()
     {
-        return $this->hasMany(Notifikasi::class, 'acara_id'); //dalam 1 haolaman acara memiliki banyak notifikasi
+        return $this->hasMany(Notifikasi::class, 'acara_id');
     }
 }

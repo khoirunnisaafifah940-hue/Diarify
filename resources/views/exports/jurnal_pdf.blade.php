@@ -27,13 +27,13 @@
             </tr>
         </thead>
         <tbody>
-            @foreach($jurnals as $i => $j)
+            @foreach($jurnals as $i => $j) {{-- untuk perulangan --}}
                 <tr>
-                    <td>{{ $i + 1 }}</td>
-                    <td>{{ $j->tanggal->format('d/m/Y') }}</td>
-                    <td>{{ $j->mood->nama_mood }}</td>
-                    <td>{{ $j->judul }}</td>
-                    <td>{{ $j->isi }}</td>
+                    <td>{{ $i + 1 }}</td> {{-- menampilan mulai dari no 1+ --}}
+                    <td>{{ $j->tanggal->format('d/m/Y') }}</td> {{-- mengambil kolom tanggal dari jurnal --}}
+                    <td>{{ $j->mood->nama_mood }}</td> {{-- Mengambil data nama_mood dari relasi mood milik jurnal $j --}}
+                    <td>{{ $j->judul }}</td> {{-- menampilkan judul jurnal --}}
+                    <td>{{ $j->isi }}</td> {{-- Menampilkan isi catatan jurnal $j --}}
                 </tr>
             @endforeach
         </tbody>

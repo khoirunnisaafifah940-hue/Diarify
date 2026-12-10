@@ -7,6 +7,10 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (DB::getDriverName() !== 'mysql') {
+            return;
+        }
+
         DB::unprepared('
             CREATE TRIGGER trg_after_insert_tugas
             AFTER INSERT ON tugas
@@ -46,6 +50,10 @@ return new class extends Migration
 
     public function down(): void
     {
+        if (DB::getDriverName() !== 'mysql') {
+            return;
+        }
+
         DB::unprepared('DROP TRIGGER IF EXISTS trg_after_insert_tugas');
         DB::unprepared('DROP TRIGGER IF EXISTS trg_after_insert_acara');
     }

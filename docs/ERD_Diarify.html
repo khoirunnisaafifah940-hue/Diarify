@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERD & Dokumentasi Revisi CBT — Diarify</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'base',
+            themeVariables: {
+                primaryColor: '#FDF2F2',
+                primaryBorderColor: '#7A1C1C',
+                primaryTextColor: '#1F2937',
+                lineColor: '#7A1C1C',
+                secondaryColor: '#FFFBEB',
+                tertiaryColor: '#F3F4F6'
+            }
+        });
+    </script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #F7F4F4; color: #1F2937; }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #FFFFFF; }
+        }
+    </style>
+</head>
+<body class="p-6 md:p-10 max-w-7xl mx-auto">
+    <div class="bg-gradient-to-br from-[#7A1C1C] to-[#4A0E0E] text-white rounded-3xl p-8 shadow-xl mb-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div>
+            <p class="text-xs uppercase tracking-widest text-red-200 font-bold mb-1">Dokumentasi Basis Data & Revisi CBT</p>
+            <h1 class="text-2xl md:text-3xl font-extrabold">Entity Relationship Diagram (ERD) — Diarify</h1>
+            <p class="text-sm text-red-100 mt-1">13 Tabel Terintegrasi: Manajemen Tugas Guru–Siswa & Asesmen Emotional Well-Being</p>
+        </div>
+        <button onclick="window.print()" class="no-print px-5 py-2.5 rounded-xl bg-white text-[#7A1C1C] font-extrabold text-xs shadow-md hover:bg-red-50 transition">
+            🖨️ Cetak / Simpan PDF
+        </button>
+    </div>
+
+    <!-- Diagram Mermaid -->
+    <div class="bg-white rounded-3xl p-6 md:p-8 shadow-md border border-[#E8C5C5] mb-8 overflow-x-auto">
+        <h2 class="text-lg font-extrabold text-[#7A1C1C] mb-2">1. Visualisasi Entity Relationship Diagram (ERD)</h2>
+        <p class="text-xs text-gray-500 mb-4">Relasi antar entitas pada sistem Diarify (MySQL / Laravel Migration).</p>
+        <div class="mermaid flex justify-center">
+erDiagram
+    USERS ||--o{ TUGAS_SEKOLAH : "guru_id"
+    USERS ||--o{ TUGAS : "user_id"
+    USERS ||--o{ KATEGORI : "user_id"
+    USERS ||--o{ ACARA : "user_id"
+    USERS ||--o{ JURNAL : "user_id"
+    USERS ||--o{ ASESMEN_WELLBEING : "user_id"
+    USERS ||--o{ NOTIFIKASI : "user_id"
+
+    TUGAS_SEKOLAH ||--o{ TUGAS : "tugas_sekolah_id"
+    KATEGORI ||--o{ TUGAS : "kategori_id"
+    KATEGORI ||--o{ ACARA : "kategori_id"
+    TUGAS ||--o{ SUB_TUGAS : "tugas_id"
+    TUGAS ||--o{ NOTIFIKASI : "tugas_id"
+    ACARA ||--o{ NOTIFIKASI : "acara_id"
+
+    MOODS ||--o{ ASESMEN_WELLBEING : "mood_id"
+    MOODS ||--o{ JURNAL : "mood_id"
+    ASESMEN_WELLBEING ||--o{ JAWABAN_ASESMEN : "asesmen_id"
+    PERTANYAAN_ASESMEN ||--o{ JAWABAN_ASESMEN : "pertanyaan_id"
+    ASESMEN_WELLBEING ||--o| JURNAL : "asesmen_id"
+
+    USERS {
+        bigint id PK
+        string name
+        string email UK
+        enum role "admin(Guru) | user(Siswa)"
+    }
+    TUGAS_SEKOLAH {
+        bigint id PK
+        bigint guru_id FK
+        string judul_tugas
+        string mata_pelajaran
+        datetime deadline
+        enum target_siswa "semua | tertentu"
+        json rincian_sub_tugas
+    }
+    TUGAS {
+        bigint id PK
+        bigint user_id FK
+        bigint kategori_id FK
+        bigint tugas_sekolah_id FK
+        enum sumber_tugas "guru | pribadi"
+        string mata_pelajaran
+        string judul_tugas
+        datetime deadline
+        enum status "belum | selesai"
+        text catatan_siswa
+    }
+    SUB_TUGAS {
+        bigint id PK
+        bigint tugas_id FK
+        string judul_sub
+        boolean is_done
+    }
+    KATEGORI {
+        bigint id PK
+        bigint user_id FK
+        string nama_kategori
+        string warna_label
+    }
+    ACARA {
+        bigint id PK
+        bigint user_id FK
+        bigint kategori_id FK
+        string nama_acara
+        datetime waktu_mulai
+    }
+    NOTIFIKASI {
+        bigint id PK
+        bigint user_id FK
+        bigint tugas_id FK
+        bigint acara_id FK
+        string judul_notif
+        boolean is_read
+    }
+    MOODS {
+        bigint id PK
+        string nama_mood
+        string emoji
+        enum valence "positif | netral | negatif"
+        enum arousal "rendah | sedang | tinggi"
+    }
+    PERTANYAAN_ASESMEN {
+        bigint id PK
+        string kode_item UK
+        enum instrumen "WHO-5 | SPANE-P | SPANE-N"
+        string dimensi
+        text pertanyaan
+    }
+    ASESMEN_WELLBEING {
+        bigint id PK
+        bigint user_id FK
+        bigint mood_id FK
+        tinyint skor_who5
+        tinyint skor_positif
+        tinyint skor_negatif
+        smallint affect_balance
+        enum tingkat_wellbeing
+        string emosi_terdeteksi
+        tinyint confidence_ai
+        text refleksi_teks
+        json pemicu_terdeteksi
+        text analisis_ai
+        text rekomendasi_ai
+    }
+    JAWABAN_ASESMEN {
+        bigint id PK
+        bigint asesmen_id FK
+        bigint pertanyaan_id FK
+        tinyint skor
+    }
+    JURNAL {
+        bigint id PK
+        bigint user_id FK
+        bigint mood_id FK
+        bigint asesmen_id FK
+        string judul
+        text isi
+        string deteksi_emosi_ai
+        date tanggal
+    }
+    QUOTES {
+        bigint id PK
+        text kalimat
+        string penulis
+        enum status
+    }
+        </div>
+    </div>
+
+    <!-- Kamus Data & Referensi -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <div class="bg-white rounded-3xl p-6 shadow-md border border-[#E8C5C5]">
+            <h2 class="text-base font-extrabold text-[#7A1C1C] mb-3">2. Perubahan Relasi Tugas Guru & Siswa</h2>
+            <ul class="text-xs text-gray-700 space-y-2 leading-relaxed">
+                <li><strong>• Tabel <code>tugas_sekolah</code>:</strong> Master tugas sekolah yang diinput oleh <strong>Guru (role: admin)</strong>, menyimpan <code>guru_id</code>, <code>mata_pelajaran</code>, <code>target_siswa</code> (<code>semua</code> / <code>tertentu</code>), dan <code>rincian_sub_tugas</code>.</li>
+                <li><strong>• Tabel <code>tugas</code>:</strong> Memiliki kolom <code>tugas_sekolah_id</code> (nullable FK) dan <code>sumber_tugas</code> (<code>guru</code> atau <code>pribadi</code>). Tugas dari guru tidak bisa dihapus siswa, sedangkan siswa bebas menambah, mengedit, dan menghapus <em>Tugas Tambahan Saya</em> (<code>pribadi</code>).</li>
+                <li><strong>• Trigger Database MySQL:</strong> <code>trg_after_insert_tugas</code> otomatis membuat pengingat di tabel <code>notifikasi</code> baik saat guru membagikan tugas sekolah maupun saat siswa menambah tugas pribadi.</li>
+            </ul>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 shadow-md border border-[#E8C5C5]">
+            <h2 class="text-base font-extrabold text-[#7A1C1C] mb-3">3. Referensi Ilmiah Emotional Well-Being</h2>
+            <ul class="text-xs text-gray-700 space-y-2 leading-relaxed">
+                <li><strong>• WHO-5 Well-Being Index (WHO, 1998):</strong> 5 butir pernyataan skala 0–5 (total × 4 = skor 0–100). Skor &lt; 50 menjadi indikator awal penurunan kesejahteraan emosional.</li>
+                <li><strong>• SPANE (Diener et al., 2010):</strong> Mengukur keseimbangan afek positif (<code>SPANE-P</code>) dan afek negatif (<code>SPANE-N</code>) untuk menghasilkan skor <em>Affect Balance</em>.</li>
+                <li><strong>• Circumplex Model of Affect (Russell, 1980):</strong> Atribut <code>valence</code> &amp; <code>arousal</code> pada tabel <code>moods</code> membantu sistem memetakan kondisi emosional siswa dari jawaban kuesioner &amp; teks refleksi.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Ringkasan Tabel -->
+    <div class="bg-white rounded-3xl p-6 shadow-md border border-[#E8C5C5] overflow-x-auto">
+        <h2 class="text-base font-extrabold text-[#7A1C1C] mb-4">4. Daftar Entitas & Kardinalitas Relasi</h2>
+        <table class="w-full text-left border-collapse text-xs">
+            <thead>
+                <tr class="border-b border-gray-200 text-gray-500 uppercase">
+                    <th class="py-2.5 px-3">Tabel</th>
+                    <th class="py-2.5 px-3">Primary Key</th>
+                    <th class="py-2.5 px-3">Foreign Key & Relasi</th>
+                    <th class="py-2.5 px-3">Fungsi Utama</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+                <tr><td class="py-2 px-3 font-bold">users</td><td class="py-2 px-3">id</td><td class="py-2 px-3">-</td><td class="py-2 px-3">Akun Guru (<code>admin</code>) dan Siswa (<code>user</code>)</td></tr>
+                <tr><td class="py-2 px-3 font-bold">tugas_sekolah</td><td class="py-2 px-3">id</td><td class="py-2 px-3">guru_id → users.id (N:1)</td><td class="py-2 px-3">Master tugas sekolah yang dibuat oleh Guru</td></tr>
+                <tr><td class="py-2 px-3 font-bold">tugas</td><td class="py-2 px-3">id</td><td class="py-2 px-3">user_id → users.id, kategori_id → kategori.id, tugas_sekolah_id → tugas_sekolah.id</td><td class="py-2 px-3">Tugas milik siswa (sumber <code>guru</code> maupun tambahan <code>pribadi</code>)</td></tr>
+                <tr><td class="py-2 px-3 font-bold">sub_tugas</td><td class="py-2 px-3">id</td><td class="py-2 px-3">tugas_id → tugas.id (N:1)</td><td class="py-2 px-3">Checklist langkah pengerjaan per tugas siswa</td></tr>
+                <tr><td class="py-2 px-3 font-bold">pertanyaan_asesmen</td><td class="py-2 px-3">id</td><td class="py-2 px-3">-</td><td class="py-2 px-3">Bank butir instrumen WHO-5 &amp; SPANE</td></tr>
+                <tr><td class="py-2 px-3 font-bold">asesmen_wellbeing</td><td class="py-2 px-3">id</td><td class="py-2 px-3">user_id → users.id, mood_id → moods.id</td><td class="py-2 px-3">Hasil skor asesmen, emosi terdeteksi, analisis &amp; rekomendasi</td></tr>
+                <tr><td class="py-2 px-3 font-bold">jawaban_asesmen</td><td class="py-2 px-3">id</td><td class="py-2 px-3">asesmen_id → asesmen_wellbeing.id, pertanyaan_id → pertanyaan_asesmen.id</td><td class="py-2 px-3">Skor per butir pertanyaan tiap sesi asesmen</td></tr>
+                <tr><td class="py-2 px-3 font-bold">moods</td><td class="py-2 px-3">id</td><td class="py-2 px-3">-</td><td class="py-2 px-3">Master label emosi (Valence &amp; Arousal)</td></tr>
+                <tr><td class="py-2 px-3 font-bold">jurnal</td><td class="py-2 px-3">id</td><td class="py-2 px-3">user_id → users.id, mood_id → moods.id, asesmen_id → asesmen_wellbeing.id</td><td class="py-2 px-3">Catatan refleksi harian siswa + hasil deteksi emosi</td></tr>
+                <tr><td class="py-2 px-3 font-bold">kategori</td><td class="py-2 px-3">id</td><td class="py-2 px-3">user_id → users.id (N:1)</td><td class="py-2 px-3">Pengelompokan tugas &amp; acara siswa</td></tr>
+                <tr><td class="py-2 px-3 font-bold">acara</td><td class="py-2 px-3">id</td><td class="py-2 px-3">user_id → users.id, kategori_id → kategori.id</td><td class="py-2 px-3">Jadwal kegiatan siswa</td></tr>
+                <tr><td class="py-2 px-3 font-bold">notifikasi</td><td class="py-2 px-3">id</td><td class="py-2 px-3">user_id, tugas_id, acara_id</td><td class="py-2 px-3">Pengingat otomatis dari trigger database</td></tr>
+                <tr><td class="py-2 px-3 font-bold">quotes</td><td class="py-2 px-3">id</td><td class="py-2 px-3">-</td><td class="py-2 px-3">Kutipan motivasi harian</td></tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

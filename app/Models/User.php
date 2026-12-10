@@ -42,4 +42,14 @@ class User extends Authenticatable
     {
         return $this->hasMany(Notifikasi::class);
     }
+
+    public function tugasSekolahDibuat()
+    {
+        return $this->hasMany(TugasSekolah::class, 'guru_id');
+    }
+
+    public function asesmenWellbeing()
+    {
+        return $this->hasMany(AsesmenWellbeing::class, 'user_id');
+    }
 }

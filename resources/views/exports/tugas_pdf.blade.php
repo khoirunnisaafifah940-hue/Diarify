@@ -14,14 +14,15 @@
 <body>
     <div class="header">
         <h2 style="margin:0;">Laporan Daftar Tugas - Diarify</h2>
-        <p style="margin:4px 0 0;">Pengguna: {{ $user->name }} ({{ $user->email }})</p>
+        <p style="margin:4px 0 0;">Siswa: {{ $user->name }} ({{ $user->email }})</p>
     </div>
     <table>
         <thead>
             <tr>
                 <th>No</th>
+                <th>Sumber</th>
                 <th>Judul Tugas</th>
-                <th>Kategori</th>
+                <th>Mapel / Kategori</th>
                 <th>Deadline</th>
                 <th>Status</th>
             </tr>
@@ -30,8 +31,9 @@
             @foreach($tugasList as $i => $t)
                 <tr>
                     <td>{{ $i + 1 }}</td>
+                    <td>{{ $t->sumber_tugas === 'guru' ? 'Tugas Guru' : 'Tugas Tambahan' }}</td>
                     <td>{{ $t->judul_tugas }}</td>
-                    <td>{{ $t->kategori->nama_kategori }}</td>
+                    <td>{{ $t->mata_pelajaran ?: $t->kategori->nama_kategori }}</td>
                     <td>{{ $t->deadline->format('d/m/Y H:i') }}</td>
                     <td>{{ strtoupper($t->status) }}</td>
                 </tr>
